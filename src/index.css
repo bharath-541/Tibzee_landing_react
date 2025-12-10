@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-pink: #FF66A0;
+  --c-yellow: #FFD966;
+  --c-blue: #66B2FF;
+  --c-green: #66FF99;
+  --c-purple: #A066FF;
+  --c-navy: #1B1F2B;
+  --font-heading: 'Fredoka One', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #FEF9FF;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--c-navy);
+}
+
+.highlight {
+  color: var(--c-pink);
+}
+
+.btn-bubble {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid var(--c-navy);
+  box-shadow: 0 5px 0 var(--c-navy);
+  transition: all 0.1s ease-in-out;
+}
+
+.btn-bubble:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 var(--c-navy);
+}
+
+/* Animation styles */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.scroll-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-animate-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-animate-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-animate-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes float-gentle {
+  0% { transform: translateY(0px) rotate(1deg); }
+  50% { transform: translateY(-15px) rotate(-1deg); }
+  100% { transform: translateY(0px) rotate(1deg); }
+}
+
+.floating-video {
+  animation: float-gentle 10s ease-in-out infinite;
+}
+
+/* Notification Styles */
+.notification {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1001;
+  animation: slideIn 0.3s ease-out;
+  background: white;
+  border-radius: 20px;
+  max-width: 400px;
+  border: 3px solid var(--c-navy);
+  box-shadow: 0 5px 0 var(--c-navy);
+}
+
+.notification-content {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notification-message {
+  flex: 1;
+  color: var(--c-navy);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--c-navy);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(120%); }
+  to { transform: translateX(0); }
+}
+
+/* Dashboard animations */
+@keyframes fillBar {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+
+@keyframes drawCircle {
+  from { stroke-dashoffset: 283; }
+  to { stroke-dashoffset: 57; }
+}
+
+/* Carousel Styles */
+.carousel-slide {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-dot.active {
+  background-color: #8b5cf6 !important;
+}
+
+/* Modal Pop-up Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background-color: #FEF9FF;
+  padding: 2.5rem;
+  border-radius: 2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-width: 90%;
+  width: 600px;
+  position: relative;
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  border: 4px solid var(--c-green);
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal-close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  cursor: pointer;
+  color: var(--c-navy);
+  line-height: 1;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.modal-close-button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--c-pink);
+}
+
+.modal-content h2,
+.modal-content p {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.modal-content form label {
+  text-align: left;
+  display: block;
+}
+
+/* Ensure equal card heights */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+}
+
+.feature-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card-content p {
+  flex: 1;
+}
